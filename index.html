@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Teacher AI Bot</title>
+</head>
+<body>
+
+<h2>Teacher AI Bot</h2>
+
+<textarea id="context" rows="10" cols="50" placeholder="Teacher lesson here..."></textarea>
+<br><br>
+
+<input id="msg" placeholder="Ask question">
+<button onclick="send()">Ask</button>
+
+<p id="res"></p>
+
+<script>
+async function send() {
+  let message = document.getElementById("msg").value;
+  let context = document.getElementById("context").value;
+
+  let res = await fetch("/api/chat", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ message, context })
+  });
+
+  let data = await res.json();
+  document.getElementById("res").innerText = data.reply;
+}
+</script>
+
+</body>
+</html>
